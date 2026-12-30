@@ -1,0 +1,24 @@
+{
+  "nazev": "VT2",
+  "dny": 7,
+  "lekari": {
+    "Adam": [],
+    "Barbora": [],
+    "Cyril": [],
+    "David": [],
+    "Eva": []
+  },
+  "obsazeni": [
+    {"sluzba": "den", "pocet": 1},
+    {"sluzba": "noc", "pocet": 1}
+  ],
+  "pravidla": [
+    {"typ": "max_sluzeb", "pocet": 1, "za": "den"},
+    {"typ": "po_noci_volno"},
+    {"typ": "nemuze", "lekari": ["Adam"], "dny": ["po", "st"]},
+    {"typ": "nemuze", "lekari": ["Barbora"], "dny": ["vikend"]},
+    {"typ": "nemuze", "lekari": ["Cyril"], "sluzba": "den"},
+    {"typ": "min_sluzeb", "lekari": ["David"], "pocet": 2, "za": "tyden"},
+    {"typ": "max_sluzeb", "lekari": ["Eva"], "pocet": 3, "za": "tyden"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "nazev": "VO1",
+  "dny": 2,
+  "lekari": {
+    "Adam": [],
+    "Barbora": []
+  },
+  "obsazeni": [
+    {"sluzba": "den", "pocet": 1},
+    {"sluzba": "noc", "pocet": 1}
+  ],
+  "pravidla": [
+    {"typ": "max_sluzeb", "pocet": 1, "za": "den"}
+  ]
+}

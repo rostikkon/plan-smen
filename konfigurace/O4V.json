@@ -1,0 +1,33 @@
+{
+  "nazev": "O4V",
+  "dny": 28,
+  "lekari": {
+    "Adam": [],
+    "Barbora": [],
+    "Cyril": [],
+    "David": [],
+    "Eva": [],
+    "Filip": [],
+    "Gabriela": [],
+    "Hana": [],
+    "Ivan": [],
+    "Jana": []
+  },
+  "obsazeni": [
+    {"sluzba": "den", "pocet": 3},
+    {"sluzba": "den", "dny": ["vikend"], "pocet": 2},
+    {"sluzba": "noc", "pocet": 2}
+  ],
+  "pravidla": [
+    {"typ": "max_sluzeb", "pocet": 1, "za": "den"},
+    {"typ": "nemuze", "lekari": ["Adam"], "dny": ["8-14"]},
+    {"typ": "nemuze", "lekari": ["Barbora"], "dny": [1, 8, 15]},
+    {"typ": "nemuze", "lekari": ["Cyril"], "dny": ["1-14"], "sluzba": "noc"},
+    {"typ": "max_sluzeb", "lekari": ["David"], "pocet": 8},
+    {"typ": "nesmi_spolu", "lekari": ["Eva", "Filip"], "dny": ["vsedni"]},
+    {"typ": "max_za_sebou", "lekari": ["Gabriela"], "pocet": 3},
+    {"typ": "min_sluzeb", "lekari": ["Hana"], "sluzba": "den", "pocet": 1, "za": "tyden"},
+    {"typ": "preferuje", "lekari": ["Ivan"], "sluzba": "noc"},
+    {"typ": "preferuje", "lekari": ["Jana"], "sluzba": "den"}
+  ]
+}

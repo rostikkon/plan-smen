@@ -1,0 +1,21 @@
+{
+  "nazev": "R5X",
+  "dny": 7,
+  "lekari": {
+    "Lekar 1": [],
+    "Lekar 2": [],
+    "Lekar 3": [],
+    "Lekar 4": [],
+    "Lekar 5": [],
+    "Lekar 6": []
+  },
+  "obsazeni": [
+    {"sluzba": "den", "pocet": 2},
+    {"sluzba": "noc", "pocet": 2}
+  ],
+  "pravidla": [
+    {"typ": "max_sluzeb", "pocet": 1, "za": "den"},
+    {"typ": "nemuze", "lekari": ["Lekar 1", "Lekar 2", "Lekar 3"], "dny": ["pa"]},
+    {"typ": "nemuze", "lekari": ["Lekar 4"], "dny": ["pa"]}
+  ]
+}

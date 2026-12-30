@@ -1,0 +1,27 @@
+{
+  "nazev": "VU3",
+  "dny": 7,
+  "lekari": {
+    "Adam": ["chirurgie"],
+    "Barbora": ["chirurgie"],
+    "Cyril": ["chirurgie"],
+    "David": [],
+    "Eva": [],
+    "Filip": [],
+    "Gabriela": ["chirurgie", "intenzivni medicina"],
+    "Hana": ["anesteziologie"]
+  },
+  "obsazeni": [
+    {"sluzba": "den", "pocet": 2, "kvalifikace": {"chirurgie": 1}},
+    {"sluzba": "noc", "pocet": 2, "kvalifikace": {"chirurgie": 1}}
+  ],
+  "pravidla": [
+    {"typ": "max_sluzeb", "pocet": 1, "za": "den"},
+    {"typ": "jen_s", "lekari": ["David"], "s": ["Adam", "Gabriela"]},
+    {"typ": "nesmi_spolu", "lekari": ["Barbora", "Cyril"]},
+    {"typ": "nemuze", "lekari": ["Eva"], "dny": ["ut", "ct"]},
+    {"typ": "nemuze", "lekari": ["Filip"], "dny": ["vikend"]},
+    {"typ": "max_za_sebou", "lekari": ["Gabriela"], "sluzba": "noc", "pocet": 1},
+    {"typ": "nemuze", "lekari": ["Hana"], "sluzba": "noc"}
+  ]
+}
