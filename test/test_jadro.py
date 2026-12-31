@@ -177,6 +177,17 @@ class TestRizeni(unittest.TestCase):
         self.pockej(10)
         self.assertEqual(self.r.stav, "CHYBA")
 
+    def test_pracovnik_zemre_se_zamkem(self):
+        self.r.spust(nacti("VU3"), procesu=2)
+        time.sleep(1)
+        # zámek nikdo neuvolní, stejně jako kdyby ho držel mrtvý proces
+        self.r.spojeni.nalezeno.get_lock().acquire()
+        self.r.procesy[0].kill()
+        self.r.vlakno.join(10)
+        stav = self.r.stav
+        self.r.spojeni.nalezeno.get_lock().release()
+        self.assertEqual(stav, "CHYBA")
+
 
 if __name__ == "__main__":
     unittest.main()

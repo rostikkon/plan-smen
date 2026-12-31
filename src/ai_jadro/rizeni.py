@@ -124,6 +124,10 @@ class Rizeni:
                 proces.terminate()
             self.vlakno.join(3)
 
+    def nalezeno(self):
+        # čteme bez zámku: kdyby ho držel mrtvý proces, čekali bychom navždy
+        return self.spojeni.nalezeno.get_obj().value if self.spojeni else 0
+
     def prehled(self):
         """Údaje pro zobrazení stavu."""
         s = self.spojeni
@@ -133,7 +137,7 @@ class Rizeni:
             for i, p in enumerate(self.procesy)]
         return {"stav": self.stav, "cas": self.cas, "casti": self.casti,
                 "hotove_casti": self.hotove_casti, "duvody": self.duvody,
-                "nalezeno": s.nalezeno.value if s else 0, "ulozeno": len(self.rozpisy),
+                "nalezeno": self.nalezeno(), "ulozeno": len(self.rozpisy),
                 "slozka": self.beh, "pracovnici": pracovnici}
 
     def _sbirej(self):
@@ -149,10 +153,10 @@ class Rizeni:
                 except queue.Empty:
                     druh = None
                 ted = time.monotonic()
-                if s.bezi.is_set():     # pauza se do času nepočítá
+                if self.stav != "PAUZA":    # pauza se do času nepočítá
                     self.cas += ted - naposledy
                 naposledy = ted
-                if self.timeout and self.cas >= self.timeout and not s.stop.is_set():
+                if self.timeout and self.cas >= self.timeout and not cas_vyprsel:
                     cas_vyprsel = True
                     s.stop.set()
 
@@ -178,17 +182,16 @@ class Rizeni:
         if "chyba" in vysledky:
             self._uzavri("CHYBA")
         elif self.hotove_casti == self.casti:
-            self._uzavri("HOTOVO" if s.nalezeno.value else "NEMA RESENI")
+            self._uzavri("HOTOVO" if self.nalezeno() else "NEMA RESENI")
+        elif self.limit and self.nalezeno() >= self.limit:
+            self._uzavri("LIMIT")
         elif cas_vyprsel:
             self._uzavri("TIMEOUT")
-        elif self.limit and s.nalezeno.value >= self.limit:
-            self._uzavri("LIMIT")
         else:
             self._uzavri("ZASTAVENO")
 
     def _uzavri(self, stav):
-        nalezeno = self.spojeni.nalezeno.value
-        self.zaznam.zapis(f"KONEC {stav}, nalezeno {nalezeno}, "
+        self.zaznam.zapis(f"KONEC {stav}, nalezeno {self.nalezeno()}, "
                           f"casti {self.hotove_casti}/{self.casti}, cas {self.cas:.1f} s")
         self.zaznam.zavri()
         self.stav = stav
