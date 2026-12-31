@@ -8,7 +8,7 @@ denních a nočních služeb lékařů. Potřebuje Windows a Python 3.8+, žádn
 
 ## Spuštění
 
-Ve složce projektu:
+Dvojklikem na `bin\spustit.bat`, nebo ve složce projektu:
 
     py src\hlavni.py
 
@@ -35,13 +35,7 @@ V `nastaveni.json` se volí soubor se zadáním, režim, jeho hodnota a počet p
 
 Záznamy procesů a nalezené rozpisy jsou ve složce `vystup`.
 
-## Autorství
-
-| Část | Kdo ji vytvořil |
-|---|---|
-| `src/hlavni.py`, `src/menu.py`, `src/nacteni.py`, `src/export.py`, `nastaveni.json` | Rostyslav Kononenko, postup a kontrola: AI (Claude) |
-| `src/ai_jadro/`, `test/test_jadro.py` | AI (Claude) podle mého zadání |
-| `konfigurace/`, `README.md` | AI (Claude), ukázky ze zadání přepsané do JSON |
+Podrobný popis včetně autorství částí je v [dokumentaci](doc/dokumentace.md).
 
 ## Testy
 
